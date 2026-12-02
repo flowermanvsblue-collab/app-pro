@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神級街機殿堂：無限爽快遊戲合集 (God Mode Arcade Universe)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        noto: ['Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            900: '#311080',
+                            neon: '#00ffcc',
+                            pink: '#ff007f',
+                            yellow: '#ffee00',
+                            purple: '#9333ea',
+                            danger: '#ff3344'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'Orbitron', sans-serif;
+            background-color: #05050a;
+            color: #ffffff;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .glow-text {
+            text-shadow: 0 0 15px rgba(0, 255, 204, 0.8), 0 0 30px rgba(0, 255, 204, 0.4);
+        }
+        .glow-pink {
+            text-shadow: 0 0 15px rgba(255, 0, 127, 0.8), 0 0 30px rgba(255, 0, 127, 0.4);
+        }
+        .glow-yellow {
+            text-shadow: 0 0 15px rgba(255, 238, 0, 0.8), 0 0 30px rgba(255, 238, 0, 0.4);
+        }
+        .glass-panel {
+            background: rgba(15, 15, 30, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 255, 204, 0.25);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(0, 255, 204, 0.08);
+        }
+        input[type=range] {
+            accent-color: #00ffcc;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ffcc;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="relative w-screen h-screen flex flex-col items-center justify-center select-none">
+
+    <canvas id="gameCanvas" class="absolute inset-0 w-full h-full z-0 cursor-crosshair"></canvas>
+
+    <!-- Main Hub Menu -->
+    <div id="hub-menu" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/85 backdrop-blur-md p-6 overflow-y-auto">
+        <div class="text-center max-w-4xl w-full">
+            <div class="inline-block px-4 py-1 mb-3 rounded-full bg-cyber-neon/10 border border-cyber-neon/30 text-cyber-neon text-xs font-orbitron tracking-widest uppercase">
+                ⚡ 本機無敵爽快街機殿堂 | 零雲端單機暢玩版 (全自定義速度與海量怪獸BOSS)
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black font-orbitron tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon via-pink-500 to-cyber-yellow mb-2 glow-text">
+                GOD MODE ARCADE UNIVERSE
+            </h1>
+            <p class="text-gray-400 font-orbitron tracking-widest text-xs md:text-sm mb-8">
+                無敵解壓・火力全開・三合一超載街機殿堂 (內建速度微調、慢動作、40發彈幕與泰坦 BOSS)
+            </p>
+
+            <!-- Game Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-left">
+                <!-- Game 1: Shmup -->
+                <div class="glass-panel p-6 rounded-2xl border border-cyber-neon/40 hover:border-cyber-neon transition-all transform hover:-translate-y-1 flex flex-col justify-between group cursor-pointer" onclick="selectGame('shmup')">
+                    <div>
+                        <div class="text-3xl mb-3">🚀</div>
+                        <h3 class="text-xl font-black font-orbitron text-cyber-neon mb-2 group-hover:glow-text">神級彈幕大戰 (3000怪獸+BOSS)</h3>
+                        <p class="text-xs text-gray-400 mb-4">敵方母艦與海量戰機戰術編隊狂襲！每波擊殺 3000 隻怪獸解鎖泰坦 BOSS，享受爆裂打擊感！</p>
+                    </div>
+                    <button class="w-full py-2.5 bg-cyber-neon/20 hover:bg-cyber-neon hover:text-black text-cyber-neon font-bold font-orbitron text-xs rounded-xl transition-all border border-cyber-neon/50">
+                        進入遊戲 (PLAY)
+                    </button>
+                </div>
+
+                <!-- Game 2: Laser Snake -->
+                <div class="glass-panel p-6 rounded-2xl border border-pink-500/40 hover:border-pink-500 transition-all transform hover:-translate-y-1 flex flex-col justify-between group cursor-pointer" onclick="selectGame('snake')">
+                    <div>
+                        <div class="text-3xl mb-3">🐍</div>
+                        <h3 class="text-xl font-black font-orbitron text-pink-500 mb-2 group-hover:glow-pink">雷射巨龍貪吃蛇 (廣袤地圖)</h3>
+                        <p class="text-xs text-gray-400 mb-4">在超大世界中收集璀璨發光電漿水晶，尾巴自動轟殺四處竄動並會反擊的機械無人機群！</p>
+                    </div>
+                    <button class="w-full py-2.5 bg-pink-500/20 hover:bg-pink-500 hover:text-white text-pink-500 font-bold font-orbitron text-xs rounded-xl transition-all border border-pink-500/50">
+                        進入遊戲 (PLAY)
+                    </button>
+                </div>
+
+                <!-- Game 3: Cyber Survivor Arena -->
+                <div class="glass-panel p-6 rounded-2xl border border-cyber-yellow/40 hover:border-cyber-yellow transition-all transform hover:-translate-y-1 flex flex-col justify-between group cursor-pointer" onclick="selectGame('survivor')">
+                    <div>
+                        <div class="text-3xl mb-3">⚔️</div>
+                        <h3 class="text-xl font-black font-orbitron text-cyber-yellow mb-2 group-hover:glow-yellow">電漿割草無雙 (狂潮來襲)</h3>
+                        <p class="text-xs text-gray-400 mb-4">全螢幕旋轉光刃與 40 發全向電漿炮，迎戰如潮水般湧上並反擊的敵軍部隊！</p>
+                    </div>
+                    <button class="w-full py-2.5 bg-cyber-yellow/20 hover:bg-cyber-yellow hover:text-black text-cyber-yellow font-bold font-orbitron text-xs rounded-xl transition-all border border-cyber-yellow/50">
+                        進入遊戲 (PLAY)
+                    </button>
+                </div>
+            </div>
+
+            <!-- High Scores Display -->
+            <div class="glass-panel p-4 rounded-xl flex flex-wrap justify-around items-center text-xs font-orbitron text-gray-300">
+                <div>🏆 本局最高得分: <span id="local-high-score" class="text-cyber-neon font-bold text-sm">0</span></div>
+                <div>⚡ 本局累積摧毀: <span id="local-total-destroyed" class="text-pink-500 font-bold text-sm">0</span></div>
+                <button onclick="openSettings()" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-cyber-neon border border-cyber-neon/40 rounded-lg transition-all">
+                    ⚙️ 調整速度與無敵數值
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="game-hud" class="absolute inset-0 z-10 pointer-events-none hidden flex flex-col justify-between p-4 md:p-6">
+        <div class="flex flex-col gap-2 w-full">
+            <div class="flex flex-wrap justify-between items-center w-full gap-3">
+                <div class="glass-panel px-4 py-2.5 rounded-xl flex items-center gap-4 min-w-[220px]">
+                    <div>
+                        <div class="text-[10px] text-gray-400 font-orbitron">SCORE</div>
+                        <div id="hud-score" class="text-xl md:text-2xl font-black font-orbitron text-cyber-neon">000000</div>
+                    </div>
+                    <div class="border-l border-gray-700 pl-4 flex flex-col">
+                        <div class="text-[10px] text-gray-400 font-orbitron">WAVE / STAGE</div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="hud-wave-num" class="text-lg font-bold font-orbitron text-pink-500">1</span>
+                            <span id="hud-kill-progress" class="text-[11px] font-orbitron text-cyber-yellow">(0/3000)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boss Health Bar Container (Dynamic) -->
+                <div id="boss-hud-container" class="glass-panel px-6 py-2 rounded-xl hidden flex-col items-center max-w-md w-full border border-pink-500/80 animate-pulse">
+                    <div class="flex justify-between w-full text-xs font-orbitron mb-1 text-pink-400 font-bold">
+                        <span id="boss-name-text">⚠️ 警報：泰坦毀滅母艦降臨！</span>
+                        <span id="boss-hp-text">100%</span>
+                    </div>
+                    <div class="w-full bg-gray-900 h-3 rounded-full overflow-hidden border border-pink-500/40">
+                        <div id="boss-hp-bar" class="bg-gradient-to-r from-pink-600 to-cyber-yellow h-full w-full transition-all"></div>
+                    </div>
+                </div>
+
+                <div class="glass-panel px-4 py-2 rounded-xl flex items-center gap-3">
+                    <div class="text-right">
+                        <div class="text-[10px] text-gray-400 font-orbitron">STATUS</div>
+                        <div id="hud-hp-text" class="text-sm font-bold font-orbitron text-cyber-yellow">∞ OVERPOWERED</div>
+                    </div>
+                    <div class="w-28 bg-gray-800 h-3 rounded-full overflow-hidden border border-cyber-yellow/40">
+                        <div id="hud-hp-bar" class="bg-gradient-to-r from-yellow-400 to-cyber-neon h-full w-full"></div>
+                    </div>
+                </div>
+
+                <div class="pointer-events-auto flex gap-2">
+                    <button onclick="triggerBomb()" class="px-4 py-2 bg-pink-600/80 hover:bg-pink-500 text-white font-bold font-orbitron text-xs rounded-xl shadow-lg border border-pink-400/50 active:scale-95 transition-all">
+                        💥 湮滅炸彈 (SPACE)
+                    </button>
+                    <button onclick="openSettings()" class="px-4 py-2 bg-gray-900/90 hover:bg-gray-800 text-cyber-neon font-bold font-orbitron text-xs rounded-xl shadow-lg border border-cyber-neon/40 active:scale-95 transition-all">
+                        ⚙️ 速度/數值調整
+                    </button>
+                    <button onclick="returnToHub()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold font-orbitron text-xs rounded-xl shadow-lg border border-gray-600 active:scale-95 transition-all">
+                        🏠 返回大廳
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-end w-full">
+            <div id="weapon-status" class="glass-panel px-3 py-1.5 rounded-lg text-xs font-orbitron text-gray-300">
+                模式: <span class="text-cyber-neon font-bold">海量怪獸軍團 (3000擊殺解鎖泰坦BOSS)</span>
+            </div>
+            <div class="text-[11px] text-gray-500 font-orbitron hidden md:block">
+                敵方大軍源源不絕！擊毀足夠怪獸即可解鎖史詩級 BOSS 戰！
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="absolute inset-0 z-30 flex items-center justify-center bg-black/85 backdrop-blur-lg p-4 hidden">
+        <div class="glass-panel w-full max-w-xl p-6 md:p-8 rounded-2xl border border-cyber-neon/40 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-800 pb-4">
+                <h2 class="text-2xl font-black font-orbitron text-cyber-neon flex items-center gap-2">
+                    ⚡ 遊戲速度與爽度數值調整面板
+                </h2>
+                <button onclick="closeSettings()" class="text-gray-400 hover:text-white font-bold text-xl px-2 py-1">&times;</button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Game Speed Dilation Slider -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-bold font-orbitron text-sm text-cyber-yellow">遊戲運行速度倍率 (Game Speed: 0.3x - 1.5x)</label>
+                        <span id="val-game-speed" class="text-cyber-yellow font-orbitron font-bold text-base">0.7x</span>
+                    </div>
+                    <input type="range" id="setting-game-speed" min="0.3" max="1.5" step="0.1" value="0.7" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                        <span>0.3x (極致慢動作細品彈幕)</span>
+                        <span>0.7x (預設舒適節奏)</span>
+                        <span>1.5x (狂飆超快)</span>
+                    </div>
+                </div>
+
+                <!-- God Mode Toggle -->
+                <div class="flex items-center justify-between bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+                    <div>
+                        <label class="font-bold font-orbitron text-sm text-cyber-neon block">絕對無敵狀態 (Infinite Health)</label>
+                        <span class="text-xs text-gray-400">鎖定最高血量，免疫敵方彈幕與撞擊傷害</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="setting-god-mode" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyber-neon"></div>
+                    </label>
+                </div>
+
+                <!-- Auto Mouse Follow Toggle -->
+                <div class="flex items-center justify-between bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+                    <div>
+                        <label class="font-bold font-orbitron text-sm text-cyber-neon block">自動滑鼠平滑跟隨 (Auto-Mouse Follow)</label>
+                        <span class="text-xs text-gray-400">開啟後角色完全自動貼著滑鼠移動</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="setting-auto-follow" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyber-neon"></div>
+                    </label>
+                </div>
+
+                <!-- Bullet Count Slider (Up to 40) -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-bold font-orbitron text-sm text-gray-200">子彈 / 雷射彈幕數量 (Bullet Fan Count: 1-40)</label>
+                        <span id="val-bullet-count" class="text-cyber-neon font-orbitron font-bold text-base">40</span>
+                    </div>
+                    <input type="range" id="setting-bullet-count" min="1" max="40" value="40" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                        <span>1 發</span>
+                        <span>20 發</span>
+                        <span>40 發 (全屏毀滅光束牆)</span>
+                    </div>
+                </div>
+
+                <!-- Fire Rate Slider -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-bold font-orbitron text-sm text-gray-200">發射頻率 / 攻擊速度 (Fire Rate Speed)</label>
+                        <span id="val-fire-rate" class="text-cyber-neon font-orbitron font-bold text-base">20</span>
+                    </div>
+                    <input type="range" id="setting-fire-rate" min="1" max="30" value="20" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                        <span>普通</span>
+                        <span>狂暴連射</span>
+                        <span>極致光束瀑布</span>
+                    </div>
+                </div>
+
+                <!-- Bullet Damage Slider -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-bold font-orbitron text-sm text-gray-200">傷害倍率 (Damage Multiplier)</label>
+                        <span id="val-bullet-dmg" class="text-cyber-neon font-orbitron font-bold text-base">500</span>
+                    </div>
+                    <input type="range" id="setting-bullet-dmg" min="10" max="2000" step="10" value="500" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                        <span>普通</span>
+                        <span>秒殺</span>
+                        <span>一擊蒸發宇宙</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-end gap-3">
+                <button onclick="saveAndCloseSettings()" class="w-full py-3 bg-gradient-to-r from-cyber-neon to-indigo-600 hover:from-teal-400 hover:to-indigo-500 text-black font-extrabold font-orbitron rounded-xl shadow-lg transition-all">
+                    💾 儲存並套用數值
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameover-modal" class="absolute inset-0 z-30 flex items-center justify-center bg-black/90 backdrop-blur-lg p-4 hidden">
+        <div class="glass-panel w-full max-w-md p-8 rounded-2xl text-center border border-pink-500/50 shadow-2xl">
+            <h2 id="gameover-title" class="text-3xl font-black font-orbitron text-pink-500 mb-2 glow-pink">
+                MISSION COMPLETE
+            </h2>
+            <p id="gameover-subtitle" class="text-gray-400 text-sm mb-6 font-orbitron">敵軍反擊已被全數粉碎</p>
+
+            <div class="bg-gray-900/80 p-4 rounded-xl mb-6 border border-gray-800">
+                <div class="text-xs text-gray-400 font-orbitron">本次獲得得分 (FINAL SCORE)</div>
+                <div id="final-score" class="text-3xl font-black font-orbitron text-cyber-neon my-1">0</div>
+                <div class="text-xs text-gray-500 font-orbitron mt-2">✨ 本局表現已記錄！</div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="restartCurrentGame()" class="flex-1 py-3 bg-gradient-to-r from-cyber-neon to-indigo-600 hover:from-teal-400 text-black font-bold font-orbitron rounded-xl shadow-lg transition-all">
+                    🔄 再次超載爽玩
+                </button>
+                <button onclick="returnToHub()" class="flex-1 py-3 bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold font-orbitron rounded-xl border border-gray-700 transition-all">
+                    🏠 回到遊戲大廳
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Engine Script -->
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentActiveGame = null; // 'shmup', 'snake', 'survivor'
+        let gameState = 'HUB'; // HUB, PLAYING, PAUSED, GAMEOVER
+        let score = 0;
+        let wave = 1;
+        let gameTime = 0;
+        let totalDestroyedSession = 0;
+        let localHighScore = 0;
+        let localTotalDestroyed = 0;
+
+        // Screen shake & shockwaves
+        let screenShakeIntensity = 0;
+        let screenShakeTimer = 0;
+        let shockwaves = [];
+
+        const config = {
+            gameSpeed: 0.7,
+            godMode: true,
+            autoFollow: true,
+            bulletCount: 40,
+            fireRate: 20,
+            bulletDmg: 500
+        };
+
+        const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+        let player = { x: window.innerWidth / 2, y: window.innerHeight - 100, radius: 22, hp: 1000, maxHp: 1000, shootTimer: 0 };
+        let bullets = [];
+        let enemyBullets = []; // Enemy counterattack projectiles
+        let enemies = [];
+        let particles = [];
+        let floatingTexts = [];
+        let stars = [];
+
+        // Shmup Boss State
+        let shmupBossActive = false;
+        let shmupBoss = null;
+        let shmupKillCount = 0;
+        const SHMUP_KILLS_TO_BOSS = 3000;
+
+        // Snake World (Massive Map & Fewer High Value Crystals)
+        let snakeWorld = { width: 4500, height: 4500 };
+        let snakeSegments = [];
+        let foodItems = [];
+        let snakeEnemies = [];
+
+        // Survivor Arena World
+        let survivorWorld = { width: 3000, height: 3000 };
+        let survivorEnemies = [];
+        let orbitalAngle = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 200; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2 + 0.5,
+                speed: Math.random() * 2 + 0.5,
+                brightness: Math.random()
+            });
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === ' ') {
+                e.preventDefault();
+                triggerBomb();
+            }
+            if (e.key === 'Escape') {
+                openSettings();
+            }
+        });
+
+        window.selectGame = function(gameName) {
+            currentActiveGame = gameName;
+            document.getElementById('hub-menu')?.classList.add('hidden');
+            document.getElementById('game-hud')?.classList.remove('hidden');
+            document.getElementById('gameover-modal')?.classList.add('hidden');
+            
+            initGameInstance(gameName);
+            gameState = 'PLAYING';
+        }
+
+        window.returnToHub = function() {
+            gameState = 'HUB';
+            currentActiveGame = null;
+            document.getElementById('game-hud')?.classList.add('hidden');
+            document.getElementById('boss-hud-container')?.classList.add('hidden');
+            document.getElementById('gameover-modal')?.classList.add('hidden');
+            document.getElementById('settings-modal')?.classList.add('hidden');
+            document.getElementById('hub-menu')?.classList.remove('hidden');
+            
+            const hsElem = document.getElementById('local-high-score');
+            if (hsElem) hsElem.innerText = localHighScore;
+            const tdElem = document.getElementById('local-total-destroyed');
+            if (tdElem) tdElem.innerText = localTotalDestroyed;
+        }
+
+        window.openSettings = function() {
+            document.getElementById('settings-modal')?.classList.remove('hidden');
+            if (gameState === 'PLAYING') gameState = 'PAUSED';
+            
+            const gsInput = document.getElementById('setting-game-speed');
+            if (gsInput) gsInput.value = config.gameSpeed;
+            const vgsElem = document.getElementById('val-game-speed');
+            if (vgsElem) vgsElem.innerText = config.gameSpeed + 'x';
+
+            const gmInput = document.getElementById('setting-god-mode');
+            if (gmInput) gmInput.checked = config.godMode;
+
+            const afInput = document.getElementById('setting-auto-follow');
+            if (afInput) afInput.checked = config.autoFollow;
+
+            const bcInput = document.getElementById('setting-bullet-count');
+            if (bcInput) bcInput.value = config.bulletCount;
+            const vbcElem = document.getElementById('val-bullet-count');
+            if (vbcElem) vbcElem.innerText = config.bulletCount;
+
+            const frInput = document.getElementById('setting-fire-rate');
+            if (frInput) frInput.value = config.fireRate;
+            const vfrElem = document.getElementById('val-fire-rate');
+            if (vfrElem) vfrElem.innerText = config.fireRate;
+
+            const bdInput = document.getElementById('setting-bullet-dmg');
+            if (bdInput) bdInput.value = config.bulletDmg;
+            const vbdElem = document.getElementById('val-bullet-dmg');
+            if (vbdElem) vbdElem.innerText = config.bulletDmg;
+        }
+
+        window.closeSettings = function() {
+            document.getElementById('settings-modal')?.classList.add('hidden');
+            if (gameState === 'PAUSED') gameState = 'PLAYING';
+        }
+
+        window.saveAndCloseSettings = function() {
+            const gsInput = document.getElementById('setting-game-speed');
+            if (gsInput) config.gameSpeed = parseFloat(gsInput.value);
+
+            const gmInput = document.getElementById('setting-god-mode');
+            if (gmInput) config.godMode = gmInput.checked;
+
+            const afInput = document.getElementById('setting-auto-follow');
+            if (afInput) config.autoFollow = afInput.checked;
+
+            const bcInput = document.getElementById('setting-bullet-count');
+            if (bcInput) config.bulletCount = parseInt(bcInput.value);
+
+            const frInput = document.getElementById('setting-fire-rate');
+            if (frInput) config.fireRate = parseInt(frInput.value);
+
+            const bdInput = document.getElementById('setting-bullet-dmg');
+            if (bdInput) config.bulletDmg = parseInt(bdInput.value);
+
+            closeSettings();
+        }
+
+        document.getElementById('setting-game-speed')?.addEventListener('input', (e) => {
+            const v = document.getElementById('val-game-speed');
+            if (v) v.innerText = e.target.value + 'x';
+        });
+        document.getElementById('setting-bullet-count')?.addEventListener('input', (e) => {
+            const v = document.getElementById('val-bullet-count');
+            if (v) v.innerText = e.target.value;
+        });
+        document.getElementById('setting-fire-rate')?.addEventListener('input', (e) => {
+            const v = document.getElementById('val-fire-rate');
+            if (v) v.innerText = e.target.value;
+        });
+        document.getElementById('setting-bullet-dmg')?.addEventListener('input', (e) => {
+            const v = document.getElementById('val-bullet-dmg');
+            if (v) v.innerText = e.target.value;
+        });
+
+        window.restartCurrentGame = function() {
+            if (currentActiveGame) {
+                selectGame(currentActiveGame);
+            }
+        }
+
+        function initGameInstance(type) {
+            score = 0;
+            wave = 1;
+            gameTime = 0;
+            totalDestroyedSession = 0;
+            bullets = [];
+            enemyBullets = [];
+            enemies = [];
+            particles = [];
+            shockwaves = [];
+            floatingTexts = [];
+            shmupBossActive = false;
+            shmupBoss = null;
+            shmupKillCount = 0;
+            
+            const bossContainer = document.getElementById('boss-hud-container');
+            if (bossContainer) bossContainer.classList.add('hidden');
+
+            if (type === 'shmup') {
+                player.x = canvas.width / 2;
+                player.y = canvas.height - 120;
+                player.hp = player.maxHp;
+            } else if (type === 'snake') {
+                snakeSegments = [];
+                let startX = snakeWorld.width / 2;
+                let startY = snakeWorld.height / 2;
+                for (let i = 0; i < 45; i++) {
+                    snakeSegments.push({ x: startX, y: startY + i * 16 });
+                }
+                foodItems = [];
+                for (let i = 0; i < 18; i++) {
+                    foodItems.push({
+                        x: Math.random() * (snakeWorld.width - 500) + 250,
+                        y: Math.random() * (snakeWorld.height - 500) + 250,
+                        value: Math.floor(Math.random() * 1200 + 800),
+                        rotation: Math.random() * Math.PI
+                    });
+                }
+                snakeEnemies = [];
+                for (let i = 0; i < 22; i++) {
+                    snakeEnemies.push({
+                        x: Math.random() * snakeWorld.width,
+                        y: Math.random() * snakeWorld.height,
+                        vx: (Math.random() - 0.5) * 3.0,
+                        vy: (Math.random() - 0.5) * 3.0,
+                        hp: 1500,
+                        maxHp: 1500,
+                        radius: 30,
+                        angle: 0,
+                        shootTimer: Math.random() * 50
+                    });
+                }
+            } else if (type === 'survivor') {
+                player.x = survivorWorld.width / 2;
+                player.y = survivorWorld.height / 2;
+                player.hp = player.maxHp;
+                survivorEnemies = [];
+                for (let i = 0; i < 50; i++) {
+                    spawnSurvivorEnemy();
+                }
+            }
+        }
+
+        function spawnSurvivorEnemy() {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * 800 + 500;
+            survivorEnemies.push({
+                x: player.x + Math.cos(angle) * dist,
+                y: player.y + Math.sin(angle) * dist,
+                vx: 0,
+                vy: 0,
+                hp: 600 + wave * 150,
+                maxHp: 600 + wave * 150,
+                radius: 20,
+                speed: Math.random() * 1.8 + 1.2,
+                color: Math.random() > 0.5 ? '#ff007f' : '#ffee00',
+                shootTimer: Math.random() * 60
+            });
+        }
+
+        window.triggerBomb = function() {
+            if (gameState !== 'PLAYING') return;
+            screenShakeIntensity = 18;
+            screenShakeTimer = 25;
+            shockwaves.push({ x: canvas.width / 2, y: canvas.height / 2, radius: 10, maxRadius: 900, color: '#ff007f' });
+            
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 35,
+                    vy: (Math.random() - 0.5) * 35,
+                    color: Math.random() > 0.5 ? '#00ffcc' : '#ff007f',
+                    radius: Math.random() * 8 + 2,
+                    life: 60
+                });
+            }
+            enemyBullets = []; 
+            if (currentActiveGame === 'shmup') {
+                enemies.forEach(en => {
+                    score += en.maxHp * 5;
+                    totalDestroyedSession++;
+                });
+                enemies = [];
+                if (shmupBossActive && shmupBoss) {
+                    shmupBoss.hp -= config.bulletDmg * 15;
+                    if (shmupBoss.hp <= 0) defeatShmupBoss();
+                }
+            } else if (currentActiveGame === 'snake') {
+                snakeEnemies.forEach(se => {
+                    score += se.maxHp * 5;
+                    totalDestroyedSession++;
+                });
+                snakeEnemies = [];
+            } else if (currentActiveGame === 'survivor') {
+                survivorEnemies.forEach(se => {
+                    score += se.maxHp * 5;
+                    totalDestroyedSession++;
+                });
+                survivorEnemies = [];
+                for(let i=0; i<40; i++) spawnSurvivorEnemy();
+            }
+            addFloatingText("💥 全屏核彈級超載湮滅！", canvas.width / 2, canvas.height / 2, '#ff007f');
+        }
+
+        function addFloatingText(text, x, y, color = '#00ffcc') {
+            floatingTexts.push({ text, x, y, vy: -1.5, alpha: 1.0, color });
+        }
+
+        function createExplosion(x, y, color, count = 15, isMassive = false) {
+            screenShakeIntensity = isMassive ? 12 : 4;
+            screenShakeTimer = isMassive ? 15 : 6;
+            
+            if (isMassive) {
+                shockwaves.push({ x, y, radius: 5, maxRadius: 350, color });
+            }
+
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * (isMassive ? 18 : 10) + 2;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: Math.random() > 0.3 ? color : '#ffffff',
+                    radius: Math.random() * (isMassive ? 6 : 4) + 1,
+                    life: Math.random() * 35 + 15
+                });
+            }
+        }
+
+        function damagePlayer(amount) {
+            if (config.godMode) return;
+            screenShakeIntensity = 8;
+            screenShakeTimer = 10;
+            player.hp -= amount;
+            if (player.hp <= 0) {
+                player.hp = 0;
+                triggerGameOver("MISSION FAILED", "遭受敵方密集彈幕擊墜");
+            }
+        }
+
+        function triggerGameOver(title = "MISSION COMPLETE", subtitle = "敵軍反擊已被全數粉碎") {
+            gameState = 'GAMEOVER';
+            document.getElementById('game-hud')?.classList.add('hidden');
+            document.getElementById('boss-hud-container')?.classList.add('hidden');
+            
+            const fsElem = document.getElementById('final-score');
+            if (fsElem) fsElem.innerText = score;
+            const gtElem = document.getElementById('gameover-title');
+            if (gtElem) gtElem.innerText = title;
+            const gsElem = document.getElementById('gameover-subtitle');
+            if (gsElem) gsElem.innerText = subtitle;
+            
+            document.getElementById('gameover-modal')?.classList.remove('hidden');
+
+            if (score > localHighScore) localHighScore = score;
+            localTotalDestroyed += totalDestroyedSession;
+        }
+
+        function update() {
+            if (gameState !== 'PLAYING') return;
+
+            const dt = config.gameSpeed;
+
+            if (screenShakeTimer > 0) {
+                screenShakeTimer -= dt;
+                if (screenShakeTimer <= 0) screenShakeIntensity = 0;
+            }
+
+            gameTime += dt;
+            if (Math.floor(gameTime) % 600 < dt * 2 && !shmupBossActive) {
+                wave++;
+                addFloatingText(`🔥 WAVE / STAGE ${wave} 敵軍全面增援！`, canvas.width / 2, 120, '#ffee00');
+            }
+
+            if (currentActiveGame === 'shmup') {
+                updateShmup(dt);
+            } else if (currentActiveGame === 'snake') {
+                updateSnake(dt);
+            } else if (currentActiveGame === 'survivor') {
+                updateSurvivor(dt);
+            }
+
+            // Update Enemy Bullets
+            for (let i = enemyBullets.length - 1; i >= 0; i--) {
+                let eb = enemyBullets[i];
+                if (!eb) continue;
+                eb.x += eb.vx * dt;
+                eb.y += eb.vy * dt;
+
+                const checkX = currentActiveGame === 'shmup' ? player.x : (currentActiveGame === 'snake' ? snakeSegments[0].x : player.x);
+                const checkY = currentActiveGame === 'shmup' ? player.y : (currentActiveGame === 'snake' ? snakeSegments[0].y : player.y);
+
+                if (Math.hypot(eb.x - checkX, eb.y - checkY) < player.radius + 6) {
+                    damagePlayer(35);
+                    createExplosion(checkX, checkY, '#ff3344', 5);
+                    enemyBullets.splice(i, 1);
+                    continue;
+                }
+
+                if (eb.x < -100 || eb.x > (currentActiveGame === 'shmup' ? canvas.width + 100 : snakeWorld.width + 100) || eb.y < -100 || eb.y > (currentActiveGame === 'shmup' ? canvas.height + 100 : snakeWorld.height + 100)) {
+                    enemyBullets.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                if (!p) continue;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= dt;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                let sw = shockwaves[i];
+                if (!sw) continue;
+                sw.radius += 25 * dt;
+                if (sw.radius >= sw.maxRadius) shockwaves.splice(i, 1);
+            }
+
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                let ft = floatingTexts[i];
+                if (!ft) continue;
+                ft.y += ft.vy * dt;
+                ft.alpha -= 0.02 * dt;
+                if (ft.alpha <= 0) floatingTexts.splice(i, 1);
+            }
+
+            const hsElem = document.getElementById('hud-score');
+            if (hsElem) hsElem.innerText = String(score).padStart(6, '0');
+            const hwElem = document.getElementById('hud-wave-num');
+            if (hwElem) hwElem.innerText = wave;
+            const hkElem = document.getElementById('hud-kill-progress');
+            if (hkElem) hkElem.innerText = shmupBossActive ? " [BOSS戰中]" : ` (${shmupKillCount}/${SHMUP_KILLS_TO_BOSS})`;
+            
+            const hpTextElem = document.getElementById('hud-hp-text');
+            if (hpTextElem) hpTextElem.innerText = config.godMode ? '∞ GOD MODE' : `${Math.ceil(player.hp)}/${player.maxHp}`;
+            const hpBarElem = document.getElementById('hud-hp-bar');
+            if (hpBarElem) hpBarElem.style.width = config.godMode ? '100%' : `${(player.hp / player.maxHp) * 100}%`;
+        }
+
+        // 1. Shmup Update with Massive Swarm & Epic Boss
+        function updateShmup(dt) {
+            if (config.autoFollow) {
+                player.x += (mouse.x - player.x) * (0.25 * dt);
+                player.y += (mouse.y - player.y) * (0.25 * dt);
+            } else {
+                player.x = Math.max(player.radius, Math.min(canvas.width - player.radius, mouse.x));
+                player.y = Math.max(player.radius + 60, Math.min(canvas.height - player.radius, mouse.y));
+            }
+
+            if (config.godMode) player.hp = player.maxHp;
+
+            player.shootTimer += dt;
+            if (player.shootTimer >= Math.max(0.4, (22 - Math.floor(config.fireRate / 1.4)))) {
+                player.shootTimer = 0;
+                const count = config.bulletCount;
+                const spreadAngle = 1.3;
+                for (let i = 0; i < count; i++) {
+                    let angle = -Math.PI / 2;
+                    if (count > 1) {
+                        angle = -Math.PI / 2 - spreadAngle / 2 + (spreadAngle / (count - 1)) * i;
+                    }
+                    const speed = 18;
+                    bullets.push({
+                        x: player.x,
+                        y: player.y - 20,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        damage: config.bulletDmg,
+                        color: i % 2 === 0 ? '#00ffcc' : '#ff007f'
+                    });
+                }
+            }
+
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                let b = bullets[i];
+                if (!b) continue;
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+                if (b.y < -30 || b.x < -30 || b.x > canvas.width + 30) {
+                    bullets.splice(i, 1);
+                }
+            }
+
+            // If Boss is active, update Boss logic
+            if (shmupBossActive && shmupBoss) {
+                shmupBoss.x += shmupBoss.vx * dt;
+                if (shmupBoss.x < 120 || shmupBoss.x > canvas.width - 120) shmupBoss.vx *= -1;
+
+                shmupBoss.shootTimer += dt;
+                if (shmupBoss.shootTimer >= 25) {
+                    shmupBoss.shootTimer = 0;
+                    const patternType = Math.floor(Math.random() * 2);
+                    if (patternType === 0) {
+                        const arms = 12;
+                        for (let a = 0; a < arms; a++) {
+                            const angle = (Math.PI * 2 / arms) * a + (gameTime * 0.1);
+                            const speed = 6.5;
+                            enemyBullets.push({
+                                x: shmupBoss.x,
+                                y: shmupBoss.y + shmupBoss.radius,
+                                vx: Math.cos(angle) * speed,
+                                vy: Math.sin(angle) * speed
+                            });
+                        }
+                    } else {
+                        const count = 7;
+                        const baseAngle = Math.atan2(player.y - shmupBoss.y, player.x - shmupBoss.x);
+                        for (let f = 0; f < count; f++) {
+                            const angle = baseAngle - 0.5 + (1.0 / (count - 1)) * f;
+                            const speed = 8;
+                            enemyBullets.push({
+                                x: shmupBoss.x,
+                                y: shmupBoss.y + shmupBoss.radius,
+                                vx: Math.cos(angle) * speed,
+                                vy: Math.sin(angle) * speed
+                            });
+                        }
+                    }
+                }
+
+                for (let j = bullets.length - 1; j >= 0; j--) {
+                    let b = bullets[j];
+                    if (!b) continue;
+                    if (Math.hypot(b.x - shmupBoss.x, b.y - shmupBoss.y) < shmupBoss.radius + 10) {
+                        shmupBoss.hp -= b.damage;
+                        createExplosion(b.x, b.y, b.color, 2);
+                        bullets.splice(j, 1);
+
+                        const hpPercent = Math.max(0, (shmupBoss.hp / shmupBoss.maxHp) * 100);
+                        const bossHpBar = document.getElementById('boss-hp-bar');
+                        if (bossHpBar) bossHpBar.style.width = hpPercent + '%';
+                        const bossHpText = document.getElementById('boss-hp-text');
+                        if (bossHpText) bossHpText.innerText = Math.ceil(hpPercent) + '%';
+
+                        if (shmupBoss.hp <= 0) {
+                            defeatShmupBoss();
+                            break;
+                        }
+                    }
+                }
+
+                return;
+            }
+
+            // Spawn massive enemy swarm
+            if (Math.random() < (0.2 + wave * 0.03) * dt) {
+                const rand = Math.random();
+                let type = 'drone';
+                if (rand < 0.45) type = 'interceptor';
+                else if (rand < 0.2) type = 'mothership';
+
+                let en = {
+                    x: Math.random() * (canvas.width - 120) + 60,
+                    y: -60,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() * 2.8 + 2.2),
+                    radius: type === 'mothership' ? 45 : (type === 'interceptor' ? 24 : 16),
+                    hp: type === 'mothership' ? 3000 + wave * 800 : (type === 'interceptor' ? 250 + wave * 60 : 100 + wave * 25),
+                    type: type,
+                    color: type === 'mothership' ? '#9333ea' : (type === 'interceptor' ? '#ffee00' : '#ff007f'),
+                    shootTimer: Math.random() * 40
+                };
+                en.maxHp = en.hp;
+                enemies.push(en);
+
+                if (wave >= 2 && Math.random() > 0.3) {
+                    let en2 = { ...en, x: en.x + 70 };
+                    enemies.push(en2);
+                }
+            }
+
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                let en = enemies[i];
+                if (!en) continue;
+                en.y += en.vy * dt;
+                en.x += en.vx * dt;
+                if (en.x < 50 || en.x > canvas.width - 50) en.vx *= -1;
+
+                en.shootTimer += dt;
+                if (en.shootTimer >= (en.type === 'mothership' ? 25 : 50)) {
+                    en.shootTimer = 0;
+                    const angleToPlayer = Math.atan2(player.y - en.y, player.x - en.x);
+                    const speed = 7.5;
+                    enemyBullets.push({
+                        x: en.x,
+                        y: en.y + en.radius,
+                        vx: Math.cos(angleToPlayer) * speed,
+                        vy: Math.sin(angleToPlayer) * speed
+                    });
+                }
+
+                if (Math.hypot(player.x - en.x, player.y - en.y) < player.radius + en.radius) {
+                    damagePlayer(45);
+                }
+
+                for (let j = bullets.length - 1; j >= 0; j--) {
+                    let b = bullets[j];
+                    if (!b) continue;
+                    if (Math.hypot(b.x - en.x, b.y - en.y) < en.radius + 8) {
+                        en.hp -= b.damage;
+                        createExplosion(b.x, b.y, b.color, 2);
+                        bullets.splice(j, 1);
+
+                        if (en.hp <= 0) {
+                            score += en.maxHp * 4;
+                            totalDestroyedSession++;
+                            shmupKillCount++;
+                            createExplosion(en.x, en.y, en.color, 18, true); // Massive hit satisfaction explosion & shockwave
+                            addFloatingText(`+${en.maxHp * 4}`, en.x, en.y, '#00ffcc');
+                            enemies.splice(i, 1);
+
+                            if (shmupKillCount >= SHMUP_KILLS_TO_BOSS) {
+                                spawnShmupBoss();
+                                return;
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                if (en.y > canvas.height + 100) {
+                    enemies.splice(i, 1);
+                }
+            }
+        }
+
+        function spawnShmupBoss() {
+            shmupBossActive = true;
+            enemies = [];
+            shmupBoss = {
+                x: canvas.width / 2,
+                y: 140,
+                vx: 3.5,
+                radius: 75,
+                hp: 50000 + wave * 15000,
+                maxHp: 50000 + wave * 15000,
+                shootTimer: 0
+            };
+            const bossNameText = document.getElementById('boss-name-text');
+            if (bossNameText) bossNameText.innerText = `⚠️ 警報：【WAVE ${wave} 泰坦毀滅母艦】降臨！`;
+            const bossContainer = document.getElementById('boss-hud-container');
+            if (bossContainer) bossContainer.classList.remove('hidden');
+            addFloatingText("🚨 警告！最強星際泰坦 BOSS 現身！", canvas.width / 2, canvas.height / 2 - 80, '#ff007f');
+        }
+
+        function defeatShmupBoss() {
+            createExplosion(shmupBoss.x, shmupBoss.y, '#ff007f', 100, true);
+            createExplosion(shmupBoss.x - 50, shmupBoss.y - 40, '#00ffcc', 50, true);
+            createExplosion(shmupBoss.x + 50, shmupBoss.y + 40, '#ffee00', 50, true);
+            
+            score += shmupBoss.maxHp * 2;
+            totalDestroyedSession += 20;
+            addFloatingText(`🎉 BOSS 擊破！獎勵 +${shmupBoss.maxHp * 2}`, shmupBoss.x, shmupBoss.y, '#ffee00');
+
+            shmupBossActive = false;
+            shmupBoss = null;
+            shmupKillCount = 0;
+            wave++;
+            const bossContainer = document.getElementById('boss-hud-container');
+            if (bossContainer) bossContainer.classList.add('hidden');
+            addFloatingText(`🌟 進入下一階段 WAVE ${wave}！`, canvas.width / 2, 120, '#00ffcc');
+        }
+
+        // 2. Snake Update (Massive Map & Fewer Crystals)
+        function updateSnake(dt) {
+            const head = snakeSegments[0];
+            let targetWorldX = head.x + (mouse.x - canvas.width / 2);
+            let targetWorldY = head.y + (mouse.y - canvas.height / 2);
+
+            head.x += (targetWorldX - head.x) * (0.15 * dt);
+            head.y += (targetWorldY - head.y) * (0.15 * dt);
+
+            head.x = Math.max(50, Math.min(snakeWorld.width - 50, head.x));
+            head.y = Math.max(50, Math.min(snakeWorld.height - 50, head.y));
+
+            for (let i = snakeSegments.length - 1; i > 0; i--) {
+                snakeSegments[i].x += (snakeSegments[i - 1].x - snakeSegments[i].x) * (0.6 * dt);
+                snakeSegments[i].y += (snakeSegments[i - 1].y - snakeSegments[i].y) * (0.6 * dt);
+            }
+
+            for (let i = foodItems.length - 1; i >= 0; i--) {
+                let f = foodItems[i];
+                if (!f) continue;
+                f.rotation += 0.03 * dt;
+                if (Math.hypot(head.x - f.x, head.y - f.y) < 60) {
+                    score += f.value * 15;
+                    totalDestroyedSession++;
+                    createExplosion(f.x, f.y, '#00ffcc', 14, false);
+                    snakeSegments.push({ x: snakeSegments[snakeSegments.length - 1].x, y: snakeSegments[snakeSegments.length - 1].y });
+                    foodItems.splice(i, 1);
+                    foodItems.push({
+                        x: Math.random() * (snakeWorld.width - 500) + 250,
+                        y: Math.random() * (snakeWorld.height - 500) + 250,
+                        value: Math.floor(Math.random() * 1200 + 800),
+                        rotation: Math.random() * Math.PI
+                    });
+                }
+            }
+
+            if (Math.floor(gameTime) % Math.max(2, Math.floor(18 / dt)) < dt * 2 && snakeSegments.length > 5) {
+                let tail = snakeSegments[snakeSegments.length - 1];
+                let count = Math.min(config.bulletCount, 35);
+                for (let i = 0; i < count; i++) {
+                    let angle = (Math.PI * 2 / count) * i + (gameTime * 0.1);
+                    let speed = 16;
+                    bullets.push({
+                        x: tail.x, y: tail.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        damage: config.bulletDmg,
+                        radius: 8,
+                        color: '#ff007f'
+                    });
+                }
+            }
+
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                let b = bullets[i];
+                if (!b) continue;
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+
+                let hitEnemy = false;
+                for (let j = snakeEnemies.length - 1; j >= 0; j--) {
+                    let se = snakeEnemies[j];
+                    if (!se) continue;
+                    if (Math.hypot(b.x - se.x, b.y - se.y) < se.radius + (b.radius || 6)) {
+                        se.hp -= config.bulletDmg;
+                        createExplosion(b.x, b.y, '#00ffcc', 3, false);
+                        hitEnemy = true;
+                        if (se.hp <= 0) {
+                            score += se.maxHp * 3;
+                            totalDestroyedSession++;
+                            createExplosion(se.x, se.y, '#ff007f', 25, true);
+                            addFloatingText(`+${se.maxHp * 3}`, se.x, se.y, '#ffee00');
+                            snakeEnemies.splice(j, 1);
+                            snakeEnemies.push({
+                                x: Math.random() * snakeWorld.width,
+                                y: Math.random() * snakeWorld.height,
+                                vx: (Math.random() - 0.5) * 4,
+                                vy: (Math.random() - 0.5) * 4,
+                                hp: 1500 + wave * 300,
+                                maxHp: 1500 + wave * 300,
+                                radius: 30,
+                                angle: 0,
+                                shootTimer: Math.random() * 50
+                            });
+                        }
+                        break;
+                    }
+                }
+
+                if (hitEnemy || b.x < 0 || b.x > snakeWorld.width || b.y < 0 || b.y > snakeWorld.height) {
+                    bullets.splice(i, 1);
+                }
+            }
+
+            snakeEnemies.forEach(se => {
+                if (!se) return;
+                se.x += se.vx * dt;
+                se.y += se.vy * dt;
+                se.angle += 0.05 * dt;
+                if (se.x < 50 || se.x > snakeWorld.width - 50) se.vx *= -1;
+                if (se.y < 50 || se.y > snakeWorld.height - 50) se.vy *= -1;
+
+                se.shootTimer += dt;
+                if (se.shootTimer >= 80) {
+                    se.shootTimer = 0;
+                    const angleToHead = Math.atan2(head.y - se.y, head.x - se.x);
+                    enemyBullets.push({
+                        x: se.x,
+                        y: se.y,
+                        vx: Math.cos(angleToHead) * 6,
+                        vy: Math.sin(angleToHead) * 6
+                    });
+                }
+            });
+        }
+
+        // 3. Survivor Update
+        function updateSurvivor(dt) {
+            if (config.autoFollow) {
+                player.x += (mouse.x - canvas.width / 2) * (0.2 * dt);
+                player.y += (mouse.y - canvas.height / 2) * (0.2 * dt);
+            } else {
+                player.x += (mouse.x - canvas.width / 2) * (0.15 * dt);
+                player.y += (mouse.y - canvas.height / 2) * (0.15 * dt);
+            }
+
+            player.x = Math.max(100, Math.min(survivorWorld.width - 100, player.x));
+            player.y = Math.max(100, Math.min(survivorWorld.height - 100, player.y));
+            if (config.godMode) player.hp = player.maxHp;
+
+            orbitalAngle += 0.08 * dt;
+
+            player.shootTimer += dt;
+            if (player.shootTimer >= Math.max(0.3, (20 - config.fireRate))) {
+                player.shootTimer = 0;
+                const count = config.bulletCount;
+                for (let i = 0; i < count; i++) {
+                    let angle = (Math.PI * 2 / count) * i + orbitalAngle;
+                    let speed = 16;
+                    bullets.push({
+                        x: player.x,
+                        y: player.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        damage: config.bulletDmg,
+                        color: i % 2 === 0 ? '#00ffcc' : '#ffee00'
+                    });
+                }
+            }
+
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                let b = bullets[i];
+                if (!b) continue;
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+
+                let hit = false;
+                for (let j = survivorEnemies.length - 1; j >= 0; j--) {
+                    let se = survivorEnemies[j];
+                    if (!se) continue;
+                    if (Math.hypot(b.x - se.x, b.y - se.y) < se.radius + 6) {
+                        se.hp -= b.damage;
+                        createExplosion(b.x, b.y, '#ff007f', 2, false);
+                        hit = true;
+                        if (se.hp <= 0) {
+                            score += se.maxHp * 3;
+                            totalDestroyedSession++;
+                            createExplosion(se.x, se.y, se.color, 16, true);
+                            survivorEnemies.splice(j, 1);
+                            spawnSurvivorEnemy();
+                        }
+                        break;
+                    }
+                }
+
+                if (hit || Math.hypot(b.x - player.x, b.y - player.y) > 900) {
+                    bullets.splice(i, 1);
+                }
+            }
+
+            survivorEnemies.forEach((se, idx) => {
+                if (!se) return;
+                let angleToPlayer = Math.atan2(player.y - se.y, player.x - se.x);
+                se.x += Math.cos(angleToPlayer) * se.speed * dt;
+                se.y += Math.sin(angleToPlayer) * se.speed * dt;
+
+                if (Math.hypot(player.x - se.x, player.y - se.y) < player.radius + se.radius) {
+                    damagePlayer(25);
+                }
+
+                se.shootTimer += dt;
+                if (se.shootTimer >= 90) {
+                    se.shootTimer = 0;
+                    enemyBullets.push({
+                        x: se.x,
+                        y: se.y,
+                        vx: Math.cos(angleToPlayer) * 5,
+                        vy: Math.sin(angleToPlayer) * 5
+                    });
+                }
+
+                for (let k = 0; k < 4; k++) {
+                    let bladeAngle = orbitalAngle + (Math.PI / 2) * k;
+                    let bx = player.x + Math.cos(bladeAngle) * 70;
+                    let by = player.y + Math.sin(bladeAngle) * 70;
+                    if (Math.hypot(bx - se.x, by - se.y) < se.radius + 15) {
+                        se.hp -= config.bulletDmg * 1.5;
+                        createExplosion(se.x, se.y, '#00ffcc', 3, false);
+                        if (se.hp <= 0) {
+                            score += se.maxHp * 3;
+                            totalDestroyedSession++;
+                            createExplosion(se.x, se.y, se.color, 18, true);
+                            survivorEnemies.splice(idx, 1);
+                            spawnSurvivorEnemy();
+                        }
+                    }
+                }
+            });
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            if (screenShakeIntensity > 0) {
+                const sx = (Math.random() - 0.5) * screenShakeIntensity;
+                const sy = (Math.random() - 0.5) * screenShakeIntensity;
+                ctx.translate(sx, sy);
+            }
+
+            const dt = config.gameSpeed;
+
+            if (currentActiveGame === 'snake' || currentActiveGame === 'survivor') {
+                const px = currentActiveGame === 'snake' ? snakeSegments[0].x : player.x;
+                const py = currentActiveGame === 'snake' ? snakeSegments[0].y : player.y;
+                ctx.fillStyle = '#ffffff';
+                stars.forEach(star => {
+                    let rx = (star.x - px * 0.2 + 5000) % canvas.width;
+                    let ry = (star.y - py * 0.2 + 5000) % canvas.height;
+                    ctx.globalAlpha = star.brightness;
+                    ctx.fillRect(rx, ry, star.size, star.size);
+                });
+                ctx.globalAlpha = 1.0;
+            } else {
+                ctx.fillStyle = '#ffffff';
+                stars.forEach(star => {
+                    star.y += star.speed * dt;
+                    if (star.y > canvas.height) {
+                        star.y = 0;
+                        star.x = Math.random() * canvas.width;
+                    }
+                    ctx.globalAlpha = star.brightness;
+                    ctx.fillRect(star.x, star.y, star.size, star.size);
+                });
+                ctx.globalAlpha = 1.0;
+            }
+
+            if (gameState === 'HUB') {
+                ctx.restore();
+                return;
+            }
+
+            if (currentActiveGame === 'shmup') {
+                renderShmup();
+            } else if (currentActiveGame === 'snake') {
+                renderSnake();
+            } else if (currentActiveGame === 'survivor') {
+                renderSurvivor();
+            }
+
+            enemyBullets.forEach(eb => {
+                if (!eb) return;
+                ctx.save();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#ff3344';
+                ctx.fillStyle = '#ff3344';
+                ctx.beginPath();
+                ctx.arc(eb.x, eb.y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            shockwaves.forEach(sw => {
+                if (!sw) return;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, 1 - (sw.radius / sw.maxRadius));
+                ctx.strokeStyle = sw.color;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            particles.forEach(p => {
+                if (!p) return;
+                ctx.save();
+                ctx.globalAlpha = p.life / 40;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            floatingTexts.forEach(ft => {
+                if (!ft) return;
+                ctx.save();
+                ctx.globalAlpha = ft.alpha;
+                ctx.font = 'bold 16px Orbitron';
+                ctx.fillStyle = ft.color;
+                ctx.textAlign = 'center';
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            });
+
+            ctx.restore();
+        }
+
+        // 1. Shmup Render
+        function renderShmup() {
+            bullets.forEach(b => {
+                if (!b) return;
+                ctx.save();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = b.color;
+                ctx.strokeStyle = b.color;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(b.x, b.y);
+                ctx.lineTo(b.x - b.vx * 0.4, b.y - b.vy * 0.4);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            if (shmupBossActive && shmupBoss) {
+                ctx.save();
+                ctx.translate(shmupBoss.x, shmupBoss.y);
+                ctx.shadowBlur = 35;
+                ctx.shadowColor = '#ff007f';
+                ctx.fillStyle = '#9333ea';
+                ctx.beginPath();
+                ctx.moveTo(0, -shmupBoss.radius);
+                ctx.lineTo(shmupBoss.radius * 1.2, shmupBoss.radius);
+                ctx.lineTo(0, shmupBoss.radius * 0.6);
+                ctx.lineTo(-shmupBoss.radius * 1.2, shmupBoss.radius);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#ff007f';
+                ctx.beginPath();
+                ctx.arc(0, 0, 25, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            enemies.forEach(en => {
+                if (!en) return;
+                ctx.save();
+                ctx.translate(en.x, en.y);
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = en.color;
+                ctx.fillStyle = en.color;
+
+                if (en.type === 'mothership') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -en.radius);
+                    ctx.lineTo(en.radius, en.radius);
+                    ctx.lineTo(0, en.radius * 0.7);
+                    ctx.lineTo(-en.radius, en.radius);
+                    ctx.closePath();
+                    ctx.fill();
+                } else if (en.type === 'interceptor') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, en.radius);
+                    ctx.lineTo(en.radius, -en.radius);
+                    ctx.lineTo(-en.radius, -en.radius);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, en.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+
+            ctx.save();
+            ctx.translate(player.x, player.y);
+            ctx.shadowBlur = 30;
+            ctx.shadowColor = '#00ffcc';
+            ctx.fillStyle = '#00ffcc';
+            ctx.beginPath();
+            ctx.moveTo(0, -player.radius * 1.6);
+            ctx.lineTo(player.radius, player.radius);
+            ctx.lineTo(0, player.radius * 0.6);
+            ctx.lineTo(-player.radius, player.radius);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#ff007f';
+            ctx.beginPath();
+            ctx.moveTo(-6, player.radius);
+            ctx.lineTo(0, player.radius + Math.random() * 20 + 10);
+            ctx.lineTo(6, player.radius);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // 2. Snake Render
+        function renderSnake() {
+            const head = snakeSegments[0];
+            let camX = canvas.width / 2 - head.x;
+            let camY = canvas.height / 2 - head.y;
+
+            ctx.save();
+            ctx.translate(camX, camY);
+
+            ctx.strokeStyle = '#00ffcc44';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(0, 0, snakeWorld.width, snakeWorld.height);
+
+            foodItems.forEach(f => {
+                if (!f) return;
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rotation);
+                ctx.shadowBlur = 25;
+                ctx.shadowColor = '#00ffcc';
+                ctx.fillStyle = '#00ffcc';
+                ctx.beginPath();
+                ctx.moveTo(0, -22);
+                ctx.lineTo(18, 0);
+                ctx.lineTo(0, 22);
+                ctx.lineTo(-18, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(0, 0, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            snakeEnemies.forEach(se => {
+                if (!se) return;
+                ctx.save();
+                ctx.translate(se.x, se.y);
+                ctx.rotate(se.angle);
+                ctx.shadowBlur = 18;
+                ctx.shadowColor = '#ff007f';
+                ctx.strokeStyle = '#ff007f';
+                ctx.lineWidth = 3;
+
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    let a = (Math.PI / 3) * i;
+                    let hx = Math.cos(a) * se.radius;
+                    let hy = Math.sin(a) * se.radius;
+                    if (i === 0) ctx.moveTo(hx, hy);
+                    else ctx.lineTo(hx, hy);
+                }
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ff007f';
+                ctx.beginPath();
+                ctx.arc(0, 0, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            snakeSegments.forEach((seg, idx) => {
+                if (!seg) return;
+                ctx.save();
+                ctx.translate(seg.x, seg.y);
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = idx === 0 ? '#ffee00' : '#ff007f';
+                ctx.fillStyle = idx === 0 ? '#ffee00' : '#ff007f';
+                ctx.beginPath();
+                ctx.arc(0, 0, Math.max(9, 22 - idx * 0.12), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            bullets.forEach(b => {
+                if (!b) return;
+                ctx.save();
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#ff007f';
+                ctx.fillStyle = '#ff007f';
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            ctx.restore();
+        }
+
+        // 3. Survivor Render
+        function renderSurvivor() {
+            let camX = canvas.width / 2 - player.x;
+            let camY = canvas.height / 2 - player.y;
+
+            ctx.save();
+            ctx.translate(camX, camY);
+
+            ctx.strokeStyle = '#ffee0033';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(0, 0, survivorWorld.width, survivorWorld.height);
+
+            survivorEnemies.forEach(se => {
+                if (!se) return;
+                ctx.save();
+                ctx.translate(se.x, se.y);
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = se.color;
+                ctx.fillStyle = se.color;
+                ctx.beginPath();
+                ctx.arc(0, 0, se.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            bullets.forEach(b => {
+                if (!b) return;
+                ctx.save();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = b.color;
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            ctx.save();
+            ctx.translate(player.x, player.y);
+            ctx.shadowBlur = 30;
+            ctx.shadowColor = '#00ffcc';
+            ctx.fillStyle = '#00ffcc';
+            ctx.beginPath();
+            ctx.arc(0, 0, player.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let k = 0; k < 4; k++) {
+                let bladeAngle = orbitalAngle + (Math.PI / 2) * k;
+                ctx.save();
+                ctx.rotate(bladeAngle);
+                ctx.fillStyle = '#ffee00';
+                ctx.fillRect(60, -8, 20, 16);
+                ctx.restore();
+            }
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function mainLoop() {
+            update();
+            render();
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.onload = function() {
+            mainLoop();
+        };
+    </script>
+</body>
+</html>
